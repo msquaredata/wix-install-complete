@@ -9,10 +9,25 @@
       text-align: center;
       margin-top: 20%;
     }
+    code {
+      background: #f0f0f0;
+      padding: 6px 12px;
+      display: inline-block;
+      margin-top: 10px;
+      border-radius: 4px;
+    }
   </style>
 </head>
 <body>
   <h1>✅ Installation Complete</h1>
   <p>You may now close this tab.</p>
+  <p><strong>Token received:</strong></p>
+  <code id="token">Loading...</code>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get('token');
+    document.getElementById('token').innerText = token || 'No token found in URL';
+  </script>
 </body>
 </html>
